@@ -1,0 +1,284 @@
+@import "tailwindcss";
+@source "../app";
+@source "../components";
+@source "../pages";
+
+/* ===== CUSTOM FONTS ===== */
+/* Place font files in /public/fonts/ to enable custom typography */
+@font-face {
+  font-family: 'Road Radio';
+  src: url('/fonts/roadradio_bold.otf') format('opentype'),
+    url('/fonts/roadradio_bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Occidental Tourist JNL';
+  src: url('/fonts/BROWN SUNFLOWER SANS.ttf') format('opentype'),
+    url('/fonts/BROWN SUNFLOWER SANS.ttf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noyh';
+  src: url('/fonts/Noyh R W01 SemiLight.woff2') format('woff2'),
+    url('/fonts/Noyh R W01 SemiLight.woff2') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== DESIGN TOKENS ===== */
+@theme {
+  --color-bg: #09090E;
+  --color-surface: #11111B;
+  --color-surface-2: #18182A;
+  --color-primary: #C200FF;
+  --color-cyan: #00D4FF;
+  --color-accent: #FF0099;
+  --color-text: #F0F0F8;
+  --color-muted: #8888AA;
+
+  --font-heading: 'Road Radio', var(--font-orbitron), 'Orbitron', sans-serif;
+  --font-nav: 'Occidental Tourist JNL', var(--font-rajdhani), 'Rajdhani', sans-serif;
+  --font-body: 'Noyh', var(--font-jost), 'Jost', sans-serif;
+}
+
+
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #09090E;
+  color: #F0F0F8;
+  font-family: var(--font-body), 'Jost', 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), 'Orbitron', sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Nav links */
+.nav-link {
+  font-family: var(--font-nav), 'Rajdhani', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C200FF;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00D4FF;
+}
+
+/* ===== NEON EFFECTS ===== */
+.glow-primary {
+  text-shadow: 0 0 15px rgba(194, 0, 255, 0.9),
+    0 0 30px rgba(194, 0, 255, 0.5),
+    0 0 60px rgba(194, 0, 255, 0.2);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.9),
+    0 0 30px rgba(0, 212, 255, 0.5),
+    0 0 60px rgba(0, 212, 255, 0.2);
+}
+
+.glow-accent {
+  text-shadow: 0 0 15px rgba(255, 0, 153, 0.9),
+    0 0 30px rgba(255, 0, 153, 0.5);
+}
+
+.glow-box-primary {
+  box-shadow: 0 0 20px rgba(194, 0, 255, 0.4),
+    0 0 40px rgba(194, 0, 255, 0.15),
+    inset 0 0 20px rgba(194, 0, 255, 0.05);
+}
+
+.glow-box-cyan {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4),
+    0 0 40px rgba(0, 212, 255, 0.15),
+    inset 0 0 20px rgba(0, 212, 255, 0.05);
+}
+
+/* ===== GRADIENT BORDER ===== */
+.grad-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.grad-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(194, 0, 255, 0.6), rgba(0, 212, 255, 0.6));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes flicker {
+
+  0%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+
+  96% {
+    opacity: 0.85;
+  }
+
+  97% {
+    opacity: 1;
+  }
+
+  98% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(200vh);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Utility animation classes */
+.animate-slide-up {
+  animation: slide-up 0.7s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-flicker {
+  animation: flicker 4s ease-in-out infinite;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(194, 0, 255, 0.3);
+  color: #fff;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
